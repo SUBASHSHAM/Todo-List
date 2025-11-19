@@ -1,0 +1,59 @@
+name: Sync dev -> main
+
+on:
+  push:
+    branches: [dev]
+
+jobs:
+  build-and-sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "18"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Create or update pull request to main
+        id: create_pr
+        uses: peter-evans/create-pull-request@v5
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: "chore: sync dev -> main"
+          branch: "auto-sync/dev-to-main"
+          base: main
+          title: "Automated sync: dev → main"
+          body: "This PR was created/updated automatically after a successful build on `dev`."
+          update-existing: true
+
+      - name: Merge the pull request (attempt)
+        if: steps.create_pr.outputs.pull-request-number != ''
+        uses: actions/github-script@v6
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const prNumber = parseInt('${{ steps.create_pr.outputs.pull-request-number }}', 10);
+            if (!prNumber) {
+              core.info('No PR number found, skipping merge.');
+              return;
+            }
+            try {
+              await github.rest.pulls.merge({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                pull_number: prNumber,
+                merge_method: 'merge'
+              });
+              core.info(`Merged PR #${prNumber}`);
+            } catch (err) {
+              core.warning(`Failed to merge PR #${prNumber}: ${err.message}`);
+            }
