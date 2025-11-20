@@ -1,71 +1,133 @@
-/* Page container */
-.container {
-  max-width: 500px;
-  margin: 60px auto;           /* centers the card */
-  padding: 30px;
-  background: #ffffff;
-  border-radius: 15px;
-  box-shadow: 0 3px 20px rgba(0,0,0,0.1);
-  text-align: center;          /* center heading & input container */
-  font-family: Arial, sans-serif;
+/* Simple clean styling for the todo card from your screenshot */
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Segoe UI", Roboto, sans-serif;
+  background: #f7f7fb;
+  margin: 0;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
 }
 
-/* Heading */
-.container h1 {
-  margin-bottom: 20px;
-  font-size: 28px;
-  color: #333;
+.container {
+  width: 720px;
+  max-width: 95%;
+  background: #fff;
+  border-radius: 14px;
+  padding: 36px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+}
+
+h1 {
+  text-align: center;
+  margin: 0 0 18px;
+  font-size: 26px;
+  color: #222;
 }
 
 /* Input row */
 .input-container {
   display: flex;
-  gap: 10px;
-  margin-bottom: 20px;
+  gap: 12px;
+  margin-bottom: 18px;
+  align-items: center;
 }
 
 .input-container input {
   flex: 1;
-  padding: 12px;
-  border: 1px solid #ccc;
+  padding: 12px 14px;
+  border: 1px solid #e6e6ee;
   border-radius: 8px;
   outline: none;
-  font-size: 16px;
+  font-size: 15px;
 }
 
-.input-container input:focus {
-  border-color: #6c63ff;
-}
-
-/* Add button */
 .add-btn {
-  padding: 12px 20px;
-  background-color: #6c63ff;
+  background: #6c63ff;
   color: white;
   border: none;
+  padding: 10px 14px;
   border-radius: 8px;
   cursor: pointer;
-  transition: 0.2s;
+  font-weight: 600;
 }
 
-.add-btn:hover {
-  background-color: #584df2;
-}
+.add-btn:hover { opacity: 0.95; }
 
-/* List container */
+/* List */
 .todolist-container {
   list-style: none;
   padding: 0;
-  margin-top: 10px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-/* Each list item */
-.todolist-container li {
-  background: #f5f5f5;
-  margin-bottom: 10px;
+/* Row */
+.todo-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fbfbfe;
   padding: 12px;
   border-radius: 8px;
-  font-size: 16px;
-  text-align: left;          /* items left-aligned inside card */
-  border: 1px solid #e0e0e0;
+  border: 1px solid #f0f0f5;
+}
+
+/* Only the text gets line-through when completed */
+.todo-text {
+  flex: 1;
+  cursor: pointer;
+  user-select: none;
+  font-size: 15px;
+}
+
+/* strike only the text */
+.todo-text.completed {
+  text-decoration: line-through;
+  color: #9a9aa6;
+}
+
+/* Right side buttons */
+.action-group {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-btn,
+.delete-btn,
+.save-btn,
+.cancel-btn {
+  border: none;
+  padding: 7px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Colors */
+.edit-btn { background: #ffd6a6; color: #6a4b00; }
+.delete-btn { background: #ff9b9b; color: #5a0000; }
+.save-btn { background: #ff8b8b; color: white; }
+.cancel-btn { background: #f0f0f0; color: #333; }
+
+/* Edit input */
+.edit-input {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #dcdce6;
+  outline: none;
+  font-size: 15px;
+}
+
+/* small responsive tweak */
+@media (max-width: 420px) {
+  .container { padding: 20px; }
+  .input-container { gap: 8px; }
+  .add-btn { padding: 8px 10px; }
+  .edit-btn, .delete-btn { padding: 6px 8px; }
 }
